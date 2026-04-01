@@ -1,0 +1,108 @@
+.logo-loop-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+/* Fade edges — use CSS var so they match the page bg in both modes */
+.logo-loop-fade-left,
+.logo-loop-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  z-index: 2;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+
+.logo-loop-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--page-bg, #05050A) 0%, transparent 100%);
+}
+
+.logo-loop-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--page-bg, #05050A) 0%, transparent 100%);
+}
+
+/* Track — animated via requestAnimationFrame in JS */
+.logo-loop-track {
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+/* Individual logo item */
+.logo-loop-item {
+  flex-shrink: 0;
+  width: var(--logo-size, 48px);
+  height: var(--logo-size, 48px);
+  margin: 0 calc(var(--logo-gap, 56px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+  cursor: default;
+}
+
+/* Dark mode — white icons, dim  */
+html.dark .logo-loop-item svg,
+html.dark .logo-loop-item svg * {
+  fill: white;
+  stroke: white;
+}
+
+html.dark .logo-loop-item {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+/* Light mode — dark icons, dim */
+html.light .logo-loop-item svg,
+html.light .logo-loop-item svg * {
+  fill: #1e293b;
+  stroke: #1e293b;
+}
+
+html.light .logo-loop-item {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+/* React logo has stroke-based arcs — keep those as stroke only */
+html.dark .logo-loop-item svg ellipse[fill="none"],
+html.dark .logo-loop-item svg circle[fill="none"] {
+  fill: none;
+}
+
+html.light .logo-loop-item svg ellipse[fill="none"],
+html.light .logo-loop-item svg circle[fill="none"] {
+  fill: none;
+}
+
+/* Hover: individual item lights up, track paused via JS */
+.logo-loop-item:hover {
+  opacity: 1 !important;
+  filter: grayscale(0) !important;
+  transform: scale(1.1);
+}
+
+html.dark .logo-loop-item:hover svg,
+html.dark .logo-loop-item:hover svg * {
+  fill: white;
+  stroke: white;
+}
+
+html.light .logo-loop-item:hover svg,
+html.light .logo-loop-item:hover svg * {
+  fill: #0f172a;
+  stroke: #0f172a;
+}
+
+/* Preserve "none" fill on hover too */
+.logo-loop-item:hover svg ellipse[fill="none"],
+.logo-loop-item:hover svg circle[fill="none"] {
+  fill: none !important;
+}

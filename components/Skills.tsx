@@ -40,13 +40,13 @@ export default function Skills() {
       >
         {SKILLS.map((skill, idx) => (
           <motion.div key={idx} variants={item}>
-            <Card className="p-6 flex items-start gap-4 hover:bg-slate-800/50 group cursor-default">
-              <div className={`p-3 rounded-xl bg-slate-800 group-hover:scale-110 transition-transform ${skill.color}`}>
+            <Card className="p-6 flex items-start gap-4 hover:bg-white dark:bg-slate-800/50 group cursor-default">
+              <div className={`p-3 rounded-xl bg-white dark:bg-slate-800 group-hover:scale-110 transition-transform ${skill.color}`}>
                 {skill.icon}
               </div>
               <div>
-                <h4 className="text-lg font-bold text-white mb-1">{skill.name}</h4>
-                <p className="text-sm text-slate-500">{skill.desc}</p>
+                <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-1">{skill.name}</h4>
+                <p className="text-sm text-slate-400 dark:text-slate-500">{skill.desc}</p>
               </div>
             </Card>
           </motion.div>

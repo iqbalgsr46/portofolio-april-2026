@@ -9,14 +9,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:opacity-90 transition-opacity",
+        default: "bg-gradient-to-r from-indigo-500 to-purple-500 text-slate-900 dark:text-white hover:opacity-90 transition-opacity",
         destructive:
-          "bg-red-500 text-white hover:bg-red-500/90",
+          "bg-red-500 text-slate-900 dark:text-white hover:bg-red-500/90",
         outline:
-          "border border-slate-700 bg-slate-900/50 hover:bg-slate-800 text-white",
+          "border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 hover:bg-white dark:bg-slate-800 text-slate-900 dark:text-white",
         secondary:
-          "bg-slate-800 text-slate-50 hover:bg-slate-800/80",
-        ghost: "hover:bg-slate-800 hover:text-slate-50 text-slate-400",
+          "bg-white dark:bg-slate-800 text-slate-50 hover:bg-white dark:bg-slate-800/80",
+        ghost: "hover:bg-white dark:bg-slate-800 hover:text-slate-50 text-slate-400 dark:text-slate-400",
         link: "text-slate-50 underline-offset-4 hover:underline",
       },
       size: {

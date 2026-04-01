@@ -49,9 +49,9 @@ export default function Experience() {
               <div className="inline-block px-3 py-1 bg-purple-500/10 text-purple-400 text-xs font-semibold rounded-full mb-4">
                 {exp.year}
               </div>
-              <h3 className="text-xl font-bold text-white mb-1">{exp.title}</h3>
-              <p className="text-sm text-slate-500 mb-6">{exp.company}</p>
-              <p className="text-slate-400 text-sm leading-relaxed">{exp.desc}</p>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{exp.title}</h3>
+              <p className="text-sm text-slate-400 dark:text-slate-500 mb-6">{exp.company}</p>
+              <p className="text-slate-400 dark:text-slate-400 text-sm leading-relaxed">{exp.desc}</p>
             </Card>
           </motion.div>
         ))}

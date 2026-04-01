@@ -1,11 +1,18 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Star } from 'lucide-react';
+import { Menu, X, Star, Moon, Sun } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTheme } from 'next-themes';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -35,9 +42,9 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-[#05050A]/80 backdrop-blur-md border-b border-white/5 py-4' : 'bg-transparent py-6'}`}>
+    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 dark:bg-[#05050A]/80 backdrop-blur-md border-b border-zinc-200 dark:border-white/5 py-4' : 'bg-transparent py-6'}`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-bold text-white flex items-center gap-1 z-50">
+        <a href="#" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-1 z-50">
           <span className="text-purple-500">&lt;</span>
           IqbalDev
           <span className="text-purple-500">/&gt;</span>
@@ -49,7 +56,7 @@ export default function Navbar() {
             <a 
               key={idx} 
               href={link.href} 
-              className={link.special ? "px-4 py-2 bg-slate-800/50 rounded-full text-white border border-slate-700" : "text-slate-300 hover:text-white transition-colors"}
+              className={link.special ? "px-4 py-2 bg-slate-100 dark:bg-slate-800/50 rounded-full text-slate-700 dark:text-white border border-slate-200 dark:border-slate-700" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors"}
             >
               {link.name}
             </a>
@@ -57,19 +64,38 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-          <button className="p-2 text-slate-400 hover:text-white"><Star size={20} /></button>
-          <a href="#kontak" className="px-6 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full font-medium hover:opacity-90 transition-opacity">
+          {mounted && (
+            <button
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-white dark:bg-slate-800"
+              aria-label="Toggle Dark Mode"
+            >
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          )}
+          <a href="#kontak" className="px-6 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-slate-900 dark:text-white rounded-full font-medium hover:opacity-90 transition-opacity">
             Hubungi Saya
           </a>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button 
-          className="md:hidden p-2 text-slate-300 z-50 relative" 
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile Menu Toggle & Theme Toggle */}
+        <div className="md:hidden flex items-center gap-4 z-50 relative">
+          {mounted && (
+            <button
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors"
+              aria-label="Toggle Dark Mode"
+            >
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          )}
+          <button 
+            className="p-2 text-slate-600 dark:text-slate-300" 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu Dropdown & Overlay */}
@@ -82,7 +108,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="md:hidden fixed inset-0 bg-[#05050A]/60 backdrop-blur-sm z-40 h-screen"
+              className="md:hidden fixed inset-0 bg-white/60 dark:bg-[#05050A]/60 backdrop-blur-sm z-40 h-screen"
             />
             
             {/* Menu Dropdown */}
@@ -90,7 +116,7 @@ export default function Navbar() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="md:hidden absolute top-full left-0 w-full bg-[#05050A]/95 border-b border-slate-800/50 shadow-2xl z-50 overflow-y-auto max-h-[calc(100vh-80px)]"
+              className="md:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-[#05050A]/95 border-b border-zinc-200 dark:border-slate-800/50 shadow-2xl z-50 overflow-y-auto max-h-[calc(100vh-80px)]"
             >
             <div className="px-6 pt-4 pb-8 space-y-4 flex flex-col">
               {navLinks.map((link, idx) => (
@@ -98,16 +124,16 @@ export default function Navbar() {
                   key={idx} 
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-medium text-slate-300 hover:text-white transition-colors py-2"
+                  className="text-base font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors py-2"
                 >
                   {link.name}
                 </a>
               ))}
-              <div className="pt-4 border-t border-slate-800/50 flex flex-col gap-4">
+              <div className="pt-4 border-t border-zinc-200 dark:border-slate-800/50 flex flex-col gap-4">
                 <a 
                   href="#kontak" 
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full text-center px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-xl font-medium"
+                  className="w-full text-center px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-500 text-slate-900 dark:text-white rounded-xl font-medium"
                 >
                   Hubungi Saya
                 </a>
